@@ -3,7 +3,7 @@ name: mosaic-tour
 description: Discover the native MOSAIC contract and run a small illustrative local CPU inference with provenance.
 ---
 1. Call `list_mosaic_models()` and `list_mosaic_skills()`. Confirm local availability
-   and the object, batch, request-byte and artifact-byte limits. Default internal
+   and the object, batch, request-byte and artifact-byte limits. Default public flagship
    model: `skypatch100-v4-seed42-c2-50`.
 2. Call `describe_mosaic_model()` with output label `tour-contract`. Read
    `model_contract.json` and, when using histories/SED inputs, `grids.npz` locally.
@@ -17,5 +17,7 @@ description: Discover the native MOSAIC contract and run a small illustrative lo
 5. State that these are deterministic simulator-prior predictions, not calibrated
    posteriors. Native filters/units only; no observed survey conversion is implied.
    Negative values are preserved and flagged. Bins after observation are forecasts.
-   Licensing, scalar conventions and external clean-machine qualification remain
-   release gates. This demonstration establishes software flow, not accuracy.
+   Apache-2.0 for MOSAIC software/weights is confirmed. Scalar conventions remain
+   limited as documented. Earlier CPU installs succeeded on NERSC and Phoenix;
+   the integrated public interface is verified on NERSC only. This demonstration
+   establishes software flow, not observational accuracy.
