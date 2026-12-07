@@ -94,7 +94,7 @@ class Registry:
             try:
                 m = self.manifest(model_id)
                 available = (self.location(model_id) / "model.safetensors").is_file()
-                policy = m["training_policy"]
+                policy = m.get("training_policy")  # Optional, display-only provenance; public bundles may omit it.
             except (ValueError, OSError):
                 available, policy = False, None
             result.append(
@@ -104,7 +104,7 @@ class Registry:
                     "generation": "SkyPatch100 V4 ModernBERT",
                     "schema_version": "mosaic-native-v1",
                     "local_available": available,
-                    "qualification": "Phase 1 bounded internal CPU numerical regression; not public release",
+                    "qualification": "Simulation-trained research preview; numerical qualification is not observational validation",
                 }
             )
         return result

@@ -79,3 +79,7 @@ export MOSAIC_MODEL_REVISION=4b58e148e3ac1c2518398c6f54f943b199d60009
 
 Trusted manifest SHA-256: `6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706`. The same values are recorded in
 config/FLAGSHIP_PIN.json at the source repository root.
+
+Public MCP server patch 0.1.0.dev3 makes optional training-policy display metadata
+nonessential for public discovery. The inference engine remains 0.1.0.dev2; model
+weights, transforms, default numerics and optional reproducibility mode are unchanged.

@@ -91,3 +91,7 @@ been executed on Phoenix.
 On the tested AMD counterpart MKL uses AUTO; this is explicit in runtime provenance
 and a separate runtime warning. Intel uses AVX2 CNR. This is the validated recipe,
 not a claim that strict Intel CNR is available on AMD.
+
+Public MCP server patch 0.1.0.dev3 makes optional training-policy display metadata
+nonessential for public discovery. The inference engine remains 0.1.0.dev2; model
+weights, transforms, default numerics and optional reproducibility mode are unchanged.

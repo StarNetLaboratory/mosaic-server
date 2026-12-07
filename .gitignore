@@ -11,3 +11,6 @@ dist/
 artifacts/
 models/
 *.log
+
+.pytest_cache/
+.ruff_cache/
