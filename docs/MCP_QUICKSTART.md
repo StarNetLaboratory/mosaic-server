@@ -71,16 +71,16 @@ this trusted manifest digest: `6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b6194
 Never replace an unknown revision with main. Example from the source repository root:
 
 ```bash
-python scripts/download_pinned_bundle.py --repo StarNetLaboratory/skypatch100-v4-seed42-c2-50 --revision 4b58e148e3ac1c2518398c6f54f943b199d60009 --manifest-sha256 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 --output /path/to/portable/skypatch100-v4-seed42-c2-50
+python scripts/download_pinned_bundle.py --repo StarNetLaboratory/MOSAIC-SkyPatch100-v4 --revision 4b58e148e3ac1c2518398c6f54f943b199d60009 --manifest-sha256 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 --output /path/to/portable/skypatch100-v4-seed42-c2-50
 python scripts/configure_registry.py /path/to/portable /path/to/models.json
 ```
 
-The public model URL is https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50. See RESEARCH_PREVIEW.md for
+The public model URL is https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4. See RESEARCH_PREVIEW.md for
 the synthetic-to-observational domain gap and quantitative-use limitations.
 
 ## Official immutable model pin
 
-Public model: https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50
+Public model: https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4
 
 ```bash
 export MOSAIC_MODEL_REVISION=4b58e148e3ac1c2518398c6f54f943b199d60009

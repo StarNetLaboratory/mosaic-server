@@ -8,7 +8,7 @@
   "scope": "simulation-trained research preview",
   "software_license": "Apache-2.0",
   "flagship_weight_license": "Apache-2.0",
-  "model_repo": "StarNetLaboratory/skypatch100-v4-seed42-c2-50",
+  "model_repo": "StarNetLaboratory/MOSAIC-SkyPatch100-v4",
   "model_revision": "4b58e148e3ac1c2518398c6f54f943b199d60009",
   "model_manifest_sha256": "6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706",
   "source_repository": "https://github.com/StarNetLaboratory/mosaic-server"

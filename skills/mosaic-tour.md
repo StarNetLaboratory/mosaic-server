@@ -21,3 +21,7 @@ description: Discover the native MOSAIC contract and run a small illustrative lo
    limited as documented. Earlier CPU installs succeeded on NERSC and Phoenix;
    the integrated public interface is verified on NERSC only. This demonstration
    establishes software flow, not observational accuracy.
+
+Public model: [MOSAIC — SkyPatch100 v4](https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4).
+The runtime model_id remains `skypatch100-v4-seed42-c2-50`; use the immutable
+asset revision and manifest digest in config/FLAGSHIP_PIN.json.

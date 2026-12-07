@@ -24,7 +24,7 @@ accuracy demonstration. Read NPZ with allow_pickle=False and retain metadata/fla
 
 ## Official immutable model pin
 
-Public model: https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50
+Public model: https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4
 
 ```bash
 export MOSAIC_MODEL_REVISION=4b58e148e3ac1c2518398c6f54f943b199d60009
