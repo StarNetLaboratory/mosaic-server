@@ -1,0 +1,4 @@
+include pyproject.toml README.md LICENSE UPSTREAM_LICENSE NOTICE.md uv.lock run_server.sh .python-version .mcp.json
+recursive-include mcp_server *.md *.toml
+recursive-include skills *.md
+recursive-include tests *.py

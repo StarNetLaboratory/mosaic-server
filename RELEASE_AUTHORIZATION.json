@@ -1,0 +1,33 @@
+{
+  "publication_authorized": true,
+  "basis": "User reports project-owner authorization and explicitly confirms public/private asset scope",
+  "confirmed_date": "2026-12-07",
+  "public_assets": [
+    "flagship weights",
+    "model configuration and normalization statistics",
+    "scientific metadata",
+    "standalone inference package",
+    "MCP server and scientific skills",
+    "installation scripts and user documentation"
+  ],
+  "private_assets": [
+    "training code",
+    "training datasets",
+    "data-generation pipelines",
+    "original research repository and Git history",
+    "non-flagship weights",
+    "unpublished research artifacts not required for inference"
+  ],
+  "external_uploads_authorized_in_this_task": true,
+  "license_terms_confirmed": true,
+  "supersedes": "Historical publication_authorized=false was a conservative development placeholder, not a supervisor prohibition",
+  "reproducibility_policy": "User confirmed tested recipe with explicit effective AMD AUTO reporting",
+  "proposed_model_repo": "StarNetLaboratory/skypatch100-v4-seed42-c2-50",
+  "proposed_source_repo": "StarNetLaboratory/mosaic-server",
+  "proposed_catalog_repo": "HEP-KE/hep-servers",
+  "repo_access_and_names_confirmed": true,
+  "software_license": "Apache-2.0",
+  "flagship_weight_license": "Apache-2.0",
+  "confirmed_model_url": "https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50",
+  "confirmed_source_url": "https://github.com/StarNetLaboratory/mosaic-server"
+}

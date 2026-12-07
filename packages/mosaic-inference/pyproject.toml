@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mosaic-inference"
+version = "0.1.0.dev2"
+description = "Standalone native-modality MOSAIC inference (simulation-trained research preview)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy==2.2.3", "torch==2.6.0", "transformers==4.57.1", "safetensors==0.5.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build", "ruff"]
+prepare = ["h5py>=3", "PyYAML>=6"]
+
+[tool.setuptools.packages.find]
+include = ["mosaic_inference*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: local full-model checks", "research: requires original research checkout and artifacts"]
+
+[tool.ruff]
+line-length = 100
+exclude = ["local_bundles", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"mosaic_inference/model.py" = ["E722"]

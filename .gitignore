@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mcp-env/
+build/
+dist/
+.env
+.env.*
+*.safetensors
+artifacts/
+models/
+*.log

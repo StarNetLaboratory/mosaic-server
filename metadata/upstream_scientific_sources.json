@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "repo": "ArgonneCPAC/HACCyTrees",
+      "revision": "05593957ccf9a2206f2b7559204abf038cb53863",
+      "paths": [
+        "README.rst",
+        "haccytrees/coretrees/coretree_reader.py"
+      ],
+      "source": "haccytrees/coretrees/coretree_reader.py",
+      "sha256": "dbe4181e25625f42b042e4a1a0b33bdf4f6372288894582cdd98b7e1f23a9624"
+    },
+    {
+      "repo": "aphearin/umachine_pyio",
+      "revision": "ecd2ddc2b39dffd0d874a01a41fde2192f59c878",
+      "paths": [
+        "README.rst",
+        "umachine_pyio/load_mock.py"
+      ],
+      "source": "umachine_pyio/load_mock.py",
+      "sha256": "ac8ba11eda04bf91ff62461b190d69614fcb0e7190b017b8511caeaa64cddab5"
+    }
+  ],
+  "findings": {
+    "HACCyTrees": "Lines 135-140 initialize -1, set core_tag>0 to 1, central==1 to 0, merged==1 to 2, in that order. Current upstream matches documented codes; original generation revision remains unpinned.",
+    "umachine_pyio": "Lines 43-81 read numeric property memmaps directly into Astropy columns; no sm unit declaration or conversion. Actual original memmap generation/unit metadata remains missing."
+  }
+}

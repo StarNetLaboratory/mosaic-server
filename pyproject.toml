@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mosaic-mcp-server"
+version = "0.1.0.dev2"
+description = "Local CPU-first MOSAIC MCP server for simulation-trained research preview"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "UPSTREAM_LICENSE", "NOTICE", "NOTICE.md"]
+requires-python = ">=3.11"
+dependencies = ["mcp[cli]>=1.27,<2", "pydantic>=2.11,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest", "anyio", "ruff"]
+inference = ["mosaic-inference==0.1.0.dev2", "torch==2.6.0+cpu"]
+
+[tool.uv.sources]
+mosaic-inference = {path = "packages/mosaic-inference"}
+torch = {index = "pytorch-cpu"}
+
+[tool.mcp-server]
+name = "MOSAIC MCP Server"
+skill_prefix = "mosaic"
+port = 8015
+hpc = false
+tags = ["analysis", "cosmology"]
+instructions_file = "mcp_server/INSTRUCTIONS.md"
+tool_modules = ["tools.meta", "tools.mosaic"]
+
+[tool.setuptools.packages.find]
+include = ["mcp_server*", "tools*", "skills*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["network: requires network", "slow: bounded full model or protocol inference"]
+
+[tool.ruff]
+line-length = 120
+exclude = [".local", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "B008"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools.package-data]
+mcp_server = ["*.toml", "*.md", "mcp_server/*.md"]
+skills = ["*.md"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

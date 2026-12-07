@@ -1,0 +1,1 @@
+"""Packaged MOSAIC scientific recipes."""
