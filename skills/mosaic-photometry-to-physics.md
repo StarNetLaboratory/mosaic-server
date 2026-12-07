@@ -20,4 +20,5 @@ description: Infer native redshift, SFH, SED or explicitly unresolved simulator 
    errors or calibrated state probabilities exist. DEEP2 calibration/filter and
    meeting-version questions remain unresolved; the color discrepancy's physical
    cause is not established. Preserve negative/nonfinite diagnostic flags and all
-   provenance. Do not claim arbitrary-subset accuracy or public-release readiness.
+   provenance. Do not claim arbitrary-subset accuracy or quantitative observational validation;
+   public software/model availability does not establish either scientific claim.

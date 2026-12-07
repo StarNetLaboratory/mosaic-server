@@ -1,1 +1,16 @@
-{"mcpServers":{"mosaic":{"command":"/path/to/venv/bin/python","args":["-m","mcp_server","--transport","stdio"],"env":{"MOSAIC_REGISTRY_PATH":"/path/to/models.json","MCP_OUTPUT_ROOT":"/path/to/private/artifacts"}}}}
+{
+  "mcpServers": {
+    "mosaic": {
+      "command": "/absolute/path/to/mosaic-server/run_server.sh",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "MOSAIC_REGISTRY_PATH": "/path/to/models.json",
+        "MCP_OUTPUT_ROOT": "/path/to/private/artifacts",
+        "MCP_PYTHON": "/absolute/path/to/new-venv/bin/python"
+      }
+    }
+  }
+}

@@ -1,39 +1,28 @@
 # MOSAIC simulation-trained research preview
 
-Independent public-source export of the standalone inference package, local CPU MCP
-server and scientific skills. No model weights, research Git history, datasets,
-trainer or data-generation pipeline is in this repository. Publication scope and Apache License 2.0 for MOSAIC software/flagship weights are
-confirmed. The public source is https://github.com/StarNetLaboratory/mosaic-server.
+[![CI](https://github.com/StarNetLaboratory/mosaic-server/actions/workflows/ci.yml/badge.svg)](https://github.com/StarNetLaboratory/mosaic-server/actions/workflows/ci.yml)
+`analysis` `cosmology` · Proposed for the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/).
 
-## Installation and pinned flagship provisioning
+MOSAIC performs simulator-prior conditional reconstruction between native synthetic
+galaxy observables and properties, including redshift, SFH, SED and missing bands.
+Only the flagship model is distributed. The independent source contains no weights,
+trainer, generation pipeline, training dataset or private research history.
 
-From this repository root, create a fresh environment using
-`bash installation/install_cpu.sh --source /path/to/new-venv`.
-See installation/README.md. Source mode builds the embedded packages/mosaic-inference
-and MCP projects; it does not assume wheels in the clone. Approved wheel distributions
-are separate release assets: `--wheels /path/to/downloaded-wheels /path/to/new-venv`.
+## At a glance
 
-Use the published model repository StarNetLaboratory/skypatch100-v4-seed42-c2-50
-and its recorded full commit SHA and use the trusted
-manifest SHA-256 in config/FLAGSHIP_PIN.json with scripts/download_pinned_bundle.py.
-An unset revision is deliberately not replaced with main or an invented commit.
-Then run scripts/configure_registry.py on the local model-parent directory.
-The exact commands are in docs/QUICKSTART.md and docs/MCP_QUICKSTART.md.
+| Field | Value |
+|---|---|
+| Category/domain | analysis / cosmology |
+| Scope | Simulation-trained research preview; quantitative observational inference unvalidated |
+| Execution | Local CPU; Linux x86_64; qualified CPython 3.11 stack |
+| HPC dispatch | No (`hpc=false`); no GPUs or scheduler initialization |
+| Prefix/default port | mosaic / 8015 (generic local HTTP configuration; validated transport is stdio) |
+| Hosted endpoint | None |
+| CPU/memory | Default two intra-op threads; 16 GiB was allocated in completed validation, not a measured minimum |
+| Model storage | 739,724,328-byte flagship weight plus metadata; allow space for dependencies/download caches |
+| Versions | inference 0.1.0.dev2 / MCP server 0.1.0.dev3 |
 
-Set MOSAIC_REGISTRY_PATH, MCP_OUTPUT_ROOT and MOSAIC_INPUT_ROOT to approved local
-paths and run `/path/to/new-venv/bin/python -m mcp_server --transport stdio`.
-For an MCP client's server environment, optional mode requires both
-MOSAIC_CPU_REPRODUCIBILITY=1 and MKL_CBWR=AVX2 before Python starts.
-Discover models, describe the contract, load a scientific skill, then compute.
-The trusted public registry contains the flagship only. Software support for approved
-internal identifiers is retained, but no other weights or control-model bundles ship.
-
-Python users import MosaicModel from mosaic_inference and load the portable model
-bundle. See packages/mosaic-inference/README.md and docs/PYTHON_QUICKSTART.md.
-Runtime never needs the original research repository, an existing Conda environment,
-training files, private datasets or network access after approved assets are provisioned.
-
-## Scientific status and limitations
+## The science
 
 This checkpoint is a **simulation-trained research preview**. Its native synthetic
 photometry and simulator-population prior do not establish calibrated inference on
@@ -55,9 +44,120 @@ f_nu in Jy on the frozen rest-frame Angstrom grid; do not dim or redshift it aga
 Both stellar-mass scalars retain simulator_native units; exact historical state
 provenance remains partial and state outputs are regressions, not probabilities.
 
-## Numerical reproducibility
+## Tools
 
-The verified dev2 interface preserves default CPU dispatch and adds an optional mode:
+| Tool | Purpose |
+|---|---|
+| list_mosaic_models | Digest-bound local discovery and numerical/scientific qualification; no weight loading |
+| describe_mosaic_model | Export native units, filters, grids, schema and limitations |
+| compute_mosaic_predictions | Bounded local CPU conditional completion; files/provenance/flags, not calibrated uncertainty |
+| list_mosaic_skills | Discover scientific workflow recipes |
+| load_mosaic_skill | Read a chosen recipe before inference |
+
+## Skills
+
+| Skill | Purpose |
+|---|---|
+| mosaic-tour | Discover the contract and follow an illustrative inference flow |
+| mosaic-photometry-completion | Complete disjoint native-model AB bands without filter substitution |
+| mosaic-photometry-to-physics | Infer native redshift/SFH/SED while reporting degeneracy and domain limitations |
+
+## Install and run
+
+Clone the [public source](https://github.com/StarNetLaboratory/mosaic-server).
+From its root, install the Linux x86_64 / CPython 3.11 CPU stack into a fresh
+virtual environment, download the pinned flagship bundle, and configure a registry:
+
+```bash
+bash installation/install_cpu.sh --source /absolute/path/to/new-venv
+/absolute/path/to/new-venv/bin/python scripts/download_pinned_bundle.py \
+  --repo StarNetLaboratory/skypatch100-v4-seed42-c2-50 \
+  --revision 4b58e148e3ac1c2518398c6f54f943b199d60009 \
+  --manifest-sha256 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 \
+  --output /absolute/path/to/models/skypatch100-v4-seed42-c2-50
+/absolute/path/to/new-venv/bin/python scripts/configure_registry.py \
+  /absolute/path/to/models /absolute/path/to/models.json
+```
+
+The model revision and trusted manifest digest are also recorded in
+config/FLAGSHIP_PIN.json. The registry exposes only the flagship; unprovisioned
+identifiers are rejected. Do not substitute a mutable main revision.
+See [installation/README.md](installation/README.md) for dependencies and the wheel
+alternative. Source clones contain no wheels; use separately downloaded,
+checksum-verified assets from the
+[software release](https://github.com/StarNetLaboratory/mosaic-server/releases/tag/research-preview-v0.1.0.dev3).
+No original research checkout, existing Conda environment or network access is
+needed at runtime after provisioning. For direct Python inference see
+[docs/PYTHON_QUICKSTART.md](docs/PYTHON_QUICKSTART.md).
+
+## Connect a client
+
+The repository's .mcp.json uses run_server.sh, which selects MCP_PYTHON or a local
+.venv/.mcp-env and changes to the source root. Replace all absolute paths for your host:
+
+```json
+{
+  "mcpServers": {
+    "mosaic": {
+      "command": "/absolute/path/to/mosaic-server/run_server.sh",
+      "args": ["--transport", "stdio"],
+      "env": {
+        "MCP_PYTHON": "/absolute/path/to/new-venv/bin/python",
+        "MOSAIC_REGISTRY_PATH": "/absolute/path/to/models.json",
+        "MCP_OUTPUT_ROOT": "/absolute/path/to/private/artifacts",
+        "MOSAIC_INPUT_ROOT": "/absolute/path/to/inputs",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1"
+      }
+    }
+  }
+}
+```
+
+The direct-Python option remains supported: use command
+`/absolute/path/to/new-venv/bin/python`, args `["-m", "mcp_server", "--transport", "stdio"]`
+and the same registry/input/output environment. For optional reproducibility, add
+`MOSAIC_CPU_REPRODUCIBILITY=1` and `MKL_CBWR=AVX2` to the server environment before
+Python starts; see the qualifications below. Discover models, describe the contract,
+load a scientific skill, then compute. Outputs are local files on the server host.
+See [docs/MCP_QUICKSTART.md](docs/MCP_QUICKSTART.md),
+[docs/CODEX_IDE.md](docs/CODEX_IDE.md), and
+[HEP-KE client connection instructions](https://hep-ke.github.io/hep-servers/#connect).
+No hosted/public HTTP endpoint is provided.
+
+## Development and tests
+
+```bash
+uv sync --locked --extra dev
+uv run ruff check .
+uv run pytest -m "not network and not slow"
+uv run python tests/smoke_server.py
+```
+
+The standard CI runs these lightweight checks on Python 3.11 and 3.12. The dev
+extra omits optional inference dependencies; three inference-dependent tests skip
+in that environment, in addition to inapplicable HPC/data contract cases. Skipped
+tests are not inference validation. To run the additional offline fixture tests:
+
+```bash
+uv sync --locked --extra dev --extra inference
+uv run --extra dev --extra inference pytest -m "not network and not slow" -rs
+```
+
+Those tests use synthetic fixtures/mocked model loading, not full model inference.
+The live stdio smoke test lists tools/prompts without loading weights. The committed
+lock supports Linux x86_64; full scientific-stack qualification is CPython 3.11.
+Lightweight Python 3.12 CI does not establish Python 3.12 numerical qualification.
+
+The standard workflow also checks network-marked tests weekly and manually (currently
+none are defined), builds wheel/sdist artifacts after passing tests, and publishes a
+GitHub release only for a pushed `v*` tag. Branch/PR checks do not publish releases.
+No weights are downloaded by these checks. Existing full-model verification and its
+limits are summarized below; software CI does not validate observational accuracy.
+
+## Limitations
+
+The inference interface preserves default CPU dispatch and offers an optional mode:
 `MOSAIC_CPU_REPRODUCIBILITY=1 MKL_CBWR=AVX2` at process launch. It uses FP32 and scoped
 math SDPA, verifies the actual MKL branch and records effective runtime provenance.
 Intel uses AVX2 CNR; the tested AMD counterpart uses AUTO, explicitly reported with
@@ -80,20 +180,21 @@ NERSC and Phoenix. The new integrated public interface was tested on NERSC only;
 its Phoenix evidence comes from the earlier diagnostic recipe, not a new-interface
 Phoenix execution. See docs/CPU_REPRODUCIBILITY.md in the source repository.
 
-## Official public release identity
+All domain, units, forecast, negative-output and warning limitations in The science
+remain applicable. Default numerical behavior is preserved; no posterior calibration,
+accuracy guarantee or original frozen-reference acceptance PASS is implied.
 
-Source: https://github.com/StarNetLaboratory/mosaic-server
+## Citation and license
 
-Model: https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50
+For provisional citation, reference the
+[software release research-preview-v0.1.0.dev3](https://github.com/StarNetLaboratory/mosaic-server/releases/tag/research-preview-v0.1.0.dev3)
+(inference 0.1.0.dev2 / MCP server 0.1.0.dev3) and the
+[immutable flagship model revision](https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50/tree/4b58e148e3ac1c2518398c6f54f943b199d60009).
+No paper, DOI or author list is assigned here.
 
-Immutable model revision: `4b58e148e3ac1c2518398c6f54f943b199d60009`
-
-Trusted manifest SHA-256: `6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706`
-
-MOSAIC-specific software and flagship weights: Apache License 2.0; third-party
-notices retain their original scope. Final citation/contributor/HEP-KE maintainer
-information is not invented by this release.
-
-Public MCP server patch 0.1.0.dev3 makes optional training-policy display metadata
-nonessential for public discovery. The inference engine remains 0.1.0.dev2; model
-weights, transforms, default numerics and optional reproducibility mode are unchanged.
+MOSAIC-specific software and flagship weights use Apache License 2.0. Preserve
+LICENSE, UPSTREAM_LICENSE, NOTICE and other original third-party notices.
+Report software issues through
+[GitHub Issues](https://github.com/StarNetLaboratory/mosaic-server/issues).
+Proposed technical maintainer: Bin Xia ([@ai4xia](https://github.com/ai4xia));
+acceptance of the catalog maintenance role remains pending confirmation.
