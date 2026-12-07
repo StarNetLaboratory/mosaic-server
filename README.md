@@ -1,10 +1,11 @@
-# MOSAIC simulation-trained research preview
+# MOSAIC — Multimodal Galaxy Inference
 
 [![CI](https://github.com/StarNetLaboratory/mosaic-server/actions/workflows/ci.yml/badge.svg)](https://github.com/StarNetLaboratory/mosaic-server/actions/workflows/ci.yml)
 `analysis` `cosmology` · Proposed for the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/).
 
 MOSAIC performs simulator-prior conditional reconstruction between native synthetic
 galaxy observables and properties, including redshift, SFH, SED and missing bands.
+The public flagship is [MOSAIC — SkyPatch100 v4](https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4).
 Only the flagship model is distributed. The independent source contains no weights,
 trainer, generation pipeline, training dataset or private research history.
 
@@ -71,7 +72,7 @@ virtual environment, download the pinned flagship bundle, and configure a regist
 ```bash
 bash installation/install_cpu.sh --source /absolute/path/to/new-venv
 /absolute/path/to/new-venv/bin/python scripts/download_pinned_bundle.py \
-  --repo StarNetLaboratory/skypatch100-v4-seed42-c2-50 \
+  --repo StarNetLaboratory/MOSAIC-SkyPatch100-v4 \
   --revision 4b58e148e3ac1c2518398c6f54f943b199d60009 \
   --manifest-sha256 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 \
   --output /absolute/path/to/models/skypatch100-v4-seed42-c2-50
@@ -189,7 +190,7 @@ accuracy guarantee or original frozen-reference acceptance PASS is implied.
 For provisional citation, reference the
 [software release research-preview-v0.1.0.dev3](https://github.com/StarNetLaboratory/mosaic-server/releases/tag/research-preview-v0.1.0.dev3)
 (inference 0.1.0.dev2 / MCP server 0.1.0.dev3) and the
-[immutable flagship model revision](https://huggingface.co/StarNetLaboratory/skypatch100-v4-seed42-c2-50/tree/4b58e148e3ac1c2518398c6f54f943b199d60009).
+[immutable flagship model revision](https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4/tree/4b58e148e3ac1c2518398c6f54f943b199d60009).
 No paper, DOI or author list is assigned here.
 
 MOSAIC-specific software and flagship weights use Apache License 2.0. Preserve
@@ -197,4 +198,8 @@ LICENSE, UPSTREAM_LICENSE, NOTICE and other original third-party notices.
 Report software issues through
 [GitHub Issues](https://github.com/StarNetLaboratory/mosaic-server/issues).
 Proposed technical maintainer: Bin Xia ([@ai4xia](https://github.com/ai4xia));
-acceptance of the catalog maintenance role remains pending confirmation.
+initial technical maintainer role accepted.
+
+Model repository naming and immutable asset versus documentation revisions are explained
+in [docs/MODEL_IDENTITY.md](docs/MODEL_IDENTITY.md). The internal model identifier,
+checkpoint SHA, and trusted inference manifest digest are unchanged by branding.

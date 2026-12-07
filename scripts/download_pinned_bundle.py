@@ -1,5 +1,6 @@
-"""Future immutable Hub download, checksum-bound to an independently trusted manifest.
-No remote revision is provided or invented; this utility was not used to publish.
+"""Download an immutable bundle, checksum-bound to an independently trusted manifest.
+Canonical public repository: StarNetLaboratory/MOSAIC-SkyPatch100-v4.
+Use the unchanged asset revision and manifest digest in config/FLAGSHIP_PIN.json.
 """
 
 import argparse
