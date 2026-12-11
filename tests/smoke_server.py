@@ -1,6 +1,6 @@
 """Live-server smoke test: start the stdio server and list tools/prompts.
 
-    python tests/smoke_server.py
+python tests/smoke_server.py
 """
 
 import sys
@@ -19,7 +19,18 @@ async def main() -> int:
         prompts = (await s.list_prompts()).prompts
         print(f"{len(tools)} tools:", ", ".join(t.name for t in tools))
         print(f"{len(prompts)} prompts:", ", ".join(p.name for p in prompts))
-        return 0 if tools else 1
+        expected = {
+            "list_mosaic_models",
+            "describe_mosaic_model",
+            "compute_mosaic_predictions",
+            "list_mosaic_skills",
+            "load_mosaic_skill",
+            "compute_mosaic_embeddings",
+            "list_mosaic_retrieval_indices",
+            "describe_mosaic_retrieval_index",
+            "search_mosaic_similar_galaxies",
+        }
+        return 0 if {t.name for t in tools} == expected and len(prompts) == 4 else 1
 
 
 if __name__ == "__main__":

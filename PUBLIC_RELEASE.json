@@ -11,5 +11,8 @@
   "model_repo": "StarNetLaboratory/MOSAIC-SkyPatch100-v4",
   "model_revision": "4b58e148e3ac1c2518398c6f54f943b199d60009",
   "model_manifest_sha256": "6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706",
-  "source_repository": "https://github.com/StarNetLaboratory/mosaic-server"
+  "source_repository": "https://github.com/StarNetLaboratory/mosaic-server",
+  "software_version": "0.2.0.dev1",
+  "software_tag": "research-preview-v0.2.0.dev1",
+  "reference_data_distributed": false
 }

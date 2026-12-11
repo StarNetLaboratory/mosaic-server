@@ -23,8 +23,8 @@ is the alternative full CPU source installation; uv.lock uses an explicit CPU in
 
 ## Install approved wheels instead
 
-Obtain the matching mosaic_inference and mosaic_mcp_server wheels from approved
-release assets after authorization/publication. Place exactly one wheel of each
+Download the matching 0.2.0.dev1 mosaic_inference and mosaic_mcp_server wheels from
+https://github.com/StarNetLaboratory/mosaic-server/releases/tag/research-preview-v0.2.0.dev1. Place exactly one wheel of each
 package in a separate directory; verify their approved checksums before installing.
 A cloned repository does not contain these wheels. Then run:
 
@@ -33,15 +33,13 @@ bash installation/install_cpu.sh --wheels /path/to/approved-wheels /path/to/new-
 ```
 
 This uses the same pinned dependencies and installs the supplied wheels with no
-source build. The internal review layout may default to its actual distributions/
-directory; public users should select one of the two explicit modes above. Both
+source build. Select one of the two explicit installation modes above. Both
 modes validate local source/wheel inputs before creating an environment.
 
 ## Obtain and configure the approved flagship
 
-Only skypatch100-v4-seed42-c2-50 is publicly selected. After publication, obtain its
-actual full immutable Hub commit and manifest SHA-256 from an independently trusted
-approved release record. Replace the uppercase placeholders; no revisions are invented:
+The approved flagship is pinned below to its published immutable commit and trusted
+manifest SHA-256, also recorded in config/FLAGSHIP_PIN.json:
 
 ```bash
 /path/to/new-cpu-env/bin/python scripts/download_pinned_bundle.py --repo StarNetLaboratory/MOSAIC-SkyPatch100-v4 --revision 4b58e148e3ac1c2518398c6f54f943b199d60009 --manifest-sha256 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 --output /path/to/models/skypatch100-v4-seed42-c2-50
@@ -92,6 +90,8 @@ On the tested AMD counterpart MKL uses AUTO; this is explicit in runtime provena
 and a separate runtime warning. Intel uses AVX2 CNR. This is the validated recipe,
 not a claim that strict Intel CNR is available on AMD.
 
-Public MCP server patch 0.1.0.dev3 makes optional training-policy display metadata
-nonessential for public discovery. The inference engine remains 0.1.0.dev2; model
-weights, transforms, default numerics and optional reproducibility mode are unchanged.
+The historical MCP patch 0.1.0.dev3 made optional training-policy display metadata
+nonessential for public discovery. Both packages are now 0.2.0.dev1; model weights,
+transforms, default reconstruction numerics and optional reproducibility mode are unchanged.
+
+Retrieval software is included in both 0.2.0.dev1 packages. Configure an optional MOSAIC_RETRIEVAL_REGISTRY only after constructing your own local index; see ../docs/RETRIEVAL.md. Model assets remain pinned to the existing immutable revision.

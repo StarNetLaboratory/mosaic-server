@@ -18,3 +18,9 @@ models/
 output/
 *.part
 .DS_Store
+
+# User catalogs, local models and derived retrieval artifacts
+.local/
+reference-indices/
+*.npy
+*.npz

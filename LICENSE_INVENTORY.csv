@@ -4,3 +4,4 @@ Flagship weights,true,Apache-2.0,Explicit user selection
 Configuration normalization and scientific metadata,true,Owner-authorized accompanying inference metadata,Original third-party rights preserved
 Generic HEP-KE components,true,existing upstream MIT,Full notices preserved
 Third-party dependencies,separately installed,original dependency notices,Not relicensed by MOSAIC
+MOSAIC frozen-encoder pooling and local retrieval source,true,Apache-2.0,Project-owned software explicitly authorized for this release; no reference data

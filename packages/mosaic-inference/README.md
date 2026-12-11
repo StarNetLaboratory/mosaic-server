@@ -1,6 +1,6 @@
 # MOSAIC standalone inference
 
-Version 0.1.0.dev2. Install the official Torch 2.6.0+cpu wheel and this project in a
+Version 0.2.0.dev1. Install the official Torch 2.6.0+cpu wheel and this project in a
 fresh Python 3.11 Linux x86_64 environment. Complete provisioning utilities and CPU
 locks are in the parent public server repository, not this wheel. See its README,
 installation/README.md and docs/PYTHON_QUICKSTART.md.
@@ -75,3 +75,14 @@ Earlier independent CPU installations and actual stdio MCP inference succeeded o
 NERSC and Phoenix. The new integrated public interface was tested on NERSC only;
 its Phoenix evidence comes from the earlier diagnostic recipe, not a new-interface
 Phoenix execution. See docs/CPU_REPRODUCIBILITY.md in the source repository.
+
+## Frozen galaxy embeddings and reference retrieval
+
+Version 0.2.0.dev1 adds `mosaic_inference.retrieval.embed_galaxies`,
+`build_reference_index`, `load_reference_index`, and `search_reference_index`.
+The encoder view uses an existing public `MosaicModel` instance without reloading
+weights. Both established 768-dimensional pooling methods preserve their numerical
+operations. See the public software repository's docs/RETRIEVAL.md for executable
+examples, compatible conditioning, user-supplied properties and scientific limits.
+No reference data, precomputed vectors or indices are distributed. Model weights,
+scientific preprocessing, inverse transforms and the immutable model pin are unchanged.

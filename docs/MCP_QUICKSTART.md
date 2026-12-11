@@ -28,8 +28,13 @@ untrusted weights does not establish trust by itself.
 | compute_mosaic_predictions | Conditional CPU predictions to private local files |
 | list_mosaic_skills | Discover scientific recipes |
 | load_mosaic_skill | Read a selected scientific recipe |
+| compute_mosaic_embeddings | Extract 768D frozen representations without an index |
+| list_mosaic_retrieval_indices | Discover operator-configured local reference indices |
+| describe_mosaic_retrieval_index | Verify index integrity and scientific property contracts |
+| search_mosaic_similar_galaxies | Retrieve compatible local references and optional properties |
 
-Three skills: mosaic-tour, mosaic-photometry-completion, mosaic-photometry-to-physics.
+Four skills: mosaic-tour, mosaic-photometry-completion, mosaic-photometry-to-physics,
+and mosaic-galaxy-retrieval.
 They are also native MCP prompts. Use discovery, describe, load recipe, then compute.
 Example structured compute arguments:
 
@@ -66,7 +71,7 @@ not a claim that strict Intel CNR is available on AMD.
 
 ## Pin the public preview
 
-After publication, use the actual full revision in config/FLAGSHIP_PIN.json and
+Use the actual full revision in config/FLAGSHIP_PIN.json and
 this trusted manifest digest: `6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706`.
 Never replace an unknown revision with main. Example from the source repository root:
 
@@ -89,6 +94,10 @@ export MOSAIC_MODEL_REVISION=4b58e148e3ac1c2518398c6f54f943b199d60009
 Trusted manifest SHA-256: `6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706`. The same values are recorded in
 config/FLAGSHIP_PIN.json at the source repository root.
 
-Public MCP server patch 0.1.0.dev3 makes optional training-policy display metadata
-nonessential for public discovery. The inference engine remains 0.1.0.dev2; model
-weights, transforms, default numerics and optional reproducibility mode are unchanged.
+The historical MCP patch 0.1.0.dev3 made optional training-policy display metadata
+nonessential for public discovery. Both packages are now 0.2.0.dev1. Model weights,
+transforms, default reconstruction numerics and optional reproducibility mode remain unchanged.
+
+For the operator-owned reference catalog workflow see [RETRIEVAL.md](RETRIEVAL.md).
+Reconstruction and embedding extraction work without an index; search requires a
+compatible index registered through MOSAIC_RETRIEVAL_REGISTRY.

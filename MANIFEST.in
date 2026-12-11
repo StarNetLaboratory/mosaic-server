@@ -2,3 +2,13 @@ include pyproject.toml README.md LICENSE UPSTREAM_LICENSE NOTICE.md uv.lock run_
 recursive-include mcp_server *.md *.toml
 recursive-include skills *.md
 recursive-include tests *.py
+include NOTICE THIRD_PARTY_NOTICES.md CHANGELOG.md
+recursive-include docs *.md
+recursive-include examples *.py *.json
+recursive-include scripts *.py
+recursive-include installation *.md *.lock *.sh
+recursive-include config *.json
+recursive-include packages/mosaic-inference *.py *.toml *.md LICENSE
+prune packages/mosaic-inference/build
+prune packages/mosaic-inference/dist
+global-exclude *.pyc

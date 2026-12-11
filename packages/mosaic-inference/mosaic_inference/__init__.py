@@ -4,7 +4,7 @@ from .bundle import ModelBundle, list_local_models
 from .exceptions import BundleError, RequestError
 from .runtime import configure_cpu_runtime
 
-__version__ = "0.1.0.dev2"
+__version__ = "0.2.0.dev1"
 __all__ = [
     "configure_cpu_runtime",
     "MosaicModel",

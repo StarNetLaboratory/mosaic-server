@@ -13,7 +13,7 @@ The separate legacy `StarNetLaboratory/mosaic` repository is unchanged and is no
 | Immutable inference asset revision | 4b58e148e3ac1c2518398c6f54f943b199d60009 |
 | Trusted inference manifest SHA-256 | 6656e5dc6b9b66dfb948430815d64aa8fffea52bb593b61941d76a3eb6667706 |
 | Weight SHA-256 | 1e5452e717458be7dc2382cb0319d1ca75400916ea1fb148c013752c7d5bc374 |
-| Existing software release | research-preview-v0.1.0.dev3 |
+| Existing software release | research-preview-v0.2.0.dev1 |
 
 The model's main branch has a newer Model Card documentation commit. It is **not** a
 new checkpoint. All installation examples continue to pin the original complete asset
@@ -23,14 +23,15 @@ supply the new name with the same original revision and trusted digest. No new p
 release is needed for a documentation/repository-name update.
 
 The bundle manifest hashes README.md and CITATION.cff as well as scientific assets.
-At the newer documentation revision, only documentation entries in manifest.json and
-SHA256SUMS are refreshed so that checksums remain internally consistent. Architecture,
-weights, normalization, schema, bands, grids and transforms are byte-identical. The original
-manifest and every original document remain available at the pinned asset revision.
-The new documentation manifest has a different digest and is **not** the trusted inference
-pin. This deliberately preserves strict verification: neither the downloader nor runtime
-ignores, weakens or skips any original integrity check. A main-branch manifest must never
-be combined with the original trusted digest or a mix of original/new documentation.
+The retrieval feature update changes the latest Model Card only: all existing model
+manifests, checksum files and inference-critical assets remain unchanged. The latest
+documentation checkout is therefore not an executable checksum-verified bundle:
+its evolving README can differ from the documentation digest in the frozen manifest.
+Always download the complete pinned 4b58e148e3ac1c2518398c6f54f943b199d60009 snapshot
+using the trusted digest above. Do not assemble a runtime bundle from main or bypass
+integrity checks. The original documents and all inference assets remain available
+at the immutable asset revision. Earlier branding documentation revisions refreshed
+documentation hashes; this retrieval update deliberately does not modify manifests.
 
 The Python API remains MosaicModel.from_bundle(...) and model.predict(...); the custom
 numeric architecture does not support generic text AutoModel pipelines. Registry discovery
