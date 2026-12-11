@@ -173,6 +173,7 @@ def test_artifacts_and_input_confinement(settings, tmp_path):
 
 
 def test_model_reuse_eviction_and_thread_safety(settings, monkeypatch):
+    pytest.importorskip("torch", reason="Resident-model lifecycle requires optional inference dependencies")
     pytest.importorskip("mosaic_inference")
     import mosaic_inference
     from tools.mosaic import runtime
